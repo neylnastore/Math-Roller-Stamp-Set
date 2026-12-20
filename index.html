@@ -1897,15 +1897,16 @@
 
         popup.classList.add('show');
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(hidePopup, 5600);
+        hideTimer = setTimeout(hidePopup, 4000);
       }
 
       function hidePopup() {
-        if (!popup) return;
-        popup.classList.remove('show');
-        clearTimeout(popupTimer);
-        popupTimer = setTimeout(showPopup, 3000);
-      }
+  if (!popup) return;
+  popup.classList.remove('show');
+  clearTimeout(popupTimer);
+  const delay = 5000 + Math.random() * 2000; // 5000–7000 ms (5–7 detik)
+  popupTimer = setTimeout(showPopup, delay);
+}
 
       popupTimer = setTimeout(showPopup, 3000);
 
